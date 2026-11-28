@@ -99,6 +99,12 @@
   ;; (auto-save-default nil)
   ;; (treesit-font-lock-level 4)
   ;; (shr-use-fonts nil "disable variable fonts")
+  ;; Settings for shr, the HTML renderer that both elfeed and eww use
+  (shr-use-fonts t)    ; proportional fonts for body text
+  (shr-max-width 72)   ; ~72 characters per line is easy to read
+  (shr-use-colors nil) ; ignore site colors and use your theme's
+  (shr-max-image-proportion 0.6) ; images at most 60% of the window
+  (shr-discard-aria-hidden t)    ; skip hidden page clutter
   (pixel-scroll-precision-mode t)
   (pixel-scroll-precision-use-momentum nil) ;; Disable momentum scrolling for pixel precision
   (eldoc-echo-area-use-multiline-p nil)
@@ -874,9 +880,26 @@
 ;; (defun my-buffer-face-mode-variable ()
 ;;   "Set font to a variable width (proportional) fonts in current buffer"
 ;;   (interactive)
-;;   (setopt buffer-face-mode-face '(:family "Cascadia Code" :height 160))
+;;   (setq-local buffer-face-mode-face '(:family "Cascadia Code" :height 160))
 ;;   (buffer-face-mode 1))
 
+;; Pick the first installed font from this list
+(defvar my/reading-font
+  (seq-find (lambda (f) (member f (font-family-list)))
+            '("SF Pro Text" "Helvetica Neue" ))
+  "Font used for reading articles in elfeed and eww.")
+
+(defun my/reading-mode ()
+  "Make the current buffer comfortable for long-form reading."
+  (when my/reading-font
+    ;; Only this buffer gets the reading font; the rest of Emacs is unaffected
+    (face-remap-add-relative 'variable-pitch :family my/reading-font :height 1.0))
+  (setq-local line-spacing 0.15)                ; more space between lines
+  ;; (when (fboundp 'olivetti-mode)                ; center the text column
+  ;;   (olivetti-mode 1))
+  )
+
+(add-hook 'eww-mode-hook  #'my/reading-mode)
 
 (use-package gptel
   :ensure t
@@ -1277,9 +1300,13 @@ With a prefix argument (\\[universal-argument]), prompts for a word."
   ;; (elfeed-show-entry-switch 'display-buffer)
   (elfeed-show-entry-switch #'pop-to-buffer-same-window)
   (browse-url-browser-function #'eww-browse-url)
-  (elfeed-search-filter "@1-month-ago +unread")
+  (elfeed-search-filter "@4-month-ago +unread")
+  (elfeed-use-curl nil)
   :bind
-  ("C-x w" . elfeed))
+  ("C-x w" . elfeed)
+  :hook
+  (elfeed-show-mode . my/reading-mode)
+  )
 
 (use-package elfeed-org
   :ensure t
@@ -1289,28 +1316,7 @@ With a prefix argument (\\[universal-argument]), prompts for a word."
         (list (expand-file-name "~/Library/Mobile Documents/iCloud~com~appsonthemove~beorg/Documents/org/elfeed.org")))
   (elfeed-org))
 
-;; Pick the first installed font from this list
-(defvar my/reading-font
-  (seq-find (lambda (f) (member f (font-family-list)))
-            '("SF Pro Text" "Helvetica Neue" ))
-  "Font used for reading articles in elfeed and eww.")
 
-(defun my/reading-mode ()
-  "Make the current buffer comfortable for long-form reading."
-  (when my/reading-font
-    ;; Only this buffer gets the reading font; the rest of Emacs is unaffected
-    (face-remap-add-relative 'variable-pitch :family my/reading-font :height 1.0))
-  (setq-local line-spacing 0.15)                ; more space between lines
-  (when (fboundp 'olivetti-mode)                ; center the text column
-    (olivetti-mode 1)))
 
-(add-hook 'elfeed-show-mode-hook #'my/reading-mode)
-(add-hook 'eww-mode-hook         #'my/reading-mode)
 
-;; Settings for shr, the HTML renderer that both elfeed and eww use
-(setq shr-use-fonts t               ; proportional fonts for body text
-      shr-max-width 72              ; ~72 characters per line is easy to read
-      shr-use-colors nil            ; ignore site colors and use your theme's
-      shr-max-image-proportion 0.6  ; images at most 60% of the window
-      shr-discard-aria-hidden t)    ; skip hidden page clutter
 
