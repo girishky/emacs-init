@@ -9,3 +9,11 @@ tree-sitter/
 *~
 network-security.data
 var/
+elfeed/
+eln-cache/
+eshell/
+eww-bookmarks
+history
+places.eld
+recentf.eld
+url/
