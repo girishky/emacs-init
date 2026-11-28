@@ -312,16 +312,16 @@
   (corfu-quit-no-match 'separator)
   )
 
-(use-package completion-preview
-  :ensure nil ; built-in
-  :config
-  ;; cycle through the other candidates with M-n/M-p (those two
-  ;; commands have no default bindings)
-  (define-key completion-preview-active-mode-map (kbd "M-n") #'completion-preview-next-candidate)
-  (define-key completion-preview-active-mode-map (kbd "M-p") #'completion-preview-prev-candidate)
-  ;; show the preview only after typing at least 3 characters (the default)
-  (setopt completion-preview-minimum-symbol-length 3)
-  (global-completion-preview-mode +1))
+;; (use-package completion-preview
+;;   :ensure nil ; built-in
+;;   :config
+;;   ;; cycle through the other candidates with M-n/M-p (those two
+;;   ;; commands have no default bindings)
+;;   (define-key completion-preview-active-mode-map (kbd "M-n") #'completion-preview-next-candidate)
+;;   (define-key completion-preview-active-mode-map (kbd "M-p") #'completion-preview-prev-candidate)
+;;   ;; show the preview only after typing at least 3 characters (the default)
+;;   (setopt completion-preview-minimum-symbol-length 3)
+;;   (global-completion-preview-mode +1))
 
 (use-package dabbrev
   ;; ;; Swap M-/ and C-M-/
