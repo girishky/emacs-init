@@ -498,6 +498,14 @@
                                       ))))
   (add-to-list 'eglot-server-programs
                '((LaTeX-mode bibtex-mode) . ("texlab")))
+  (setopt eglot-workspace-configuration
+          '(:ty
+            (:inlayHints
+             (
+              :variableTypes :json-false
+              :callArgumentNames :json-false
+              )
+             )))
   :bind (:map eglot-mode-map
               ("C-c l a" . eglot-code-actions)
               ("C-c l r" . eglot-rename)
