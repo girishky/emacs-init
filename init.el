@@ -1307,8 +1307,10 @@ With a prefix argument (\\[universal-argument]), prompts for a word."
 (use-package elfeed
   :ensure t
   :custom
+  ;; (elfeed-db-directory
+  ;;  (expand-file-name "elfeed" user-emacs-directory))
   (elfeed-db-directory
-   (expand-file-name "elfeed" user-emacs-directory))
+   (expand-file-name "elfeed" "~/Dropbox/Emacs"))
   ;; (elfeed-show-entry-switch 'display-buffer)
   (elfeed-show-entry-switch #'pop-to-buffer-same-window)
   (browse-url-browser-function #'eww-browse-url)
