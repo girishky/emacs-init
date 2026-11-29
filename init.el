@@ -1010,7 +1010,8 @@
   (setopt org-pretty-entities t)
   (setopt org-directory "~/Library/Mobile Documents/iCloud~com~appsonthemove~beorg/Documents/org/")
   (setopt org-default-notes-file (expand-file-name "inbox.org" org-directory))
-  (setopt org-agenda-files (file-expand-wildcards (concat org-directory "*.org")))
+  ;; (setopt org-agenda-files (file-expand-wildcards (expand-file-name "*.org" org-directory)))
+  (setopt org-agenda-files (list org-directory))
   (setopt org-archive-location
           (expand-file-name "archive.org::datetree/" org-directory))
   )
