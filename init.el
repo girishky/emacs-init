@@ -1014,8 +1014,19 @@
   (setopt org-agenda-files (list org-directory))
   (setopt org-archive-location
           (expand-file-name "archive.org::datetree/" org-directory))
+
+  (setq org-capture-templates
+        '(("t" "Task" entry (file+headline "inbox.org" "Tasks")
+           "* TODO %?\n  %u\n  %a")
+          ("e" "Email" entry (file+headline "inbox.org" "Emails")
+           "* TODO %?\n  %u\n  %a")
+          ("r" "Read Later" entry (file+headline "inbox.org" "Read Later")
+           "* TODO %a\n  %u" :immediate-finish t)))
   )
 
+(use-package ol-notmuch
+  :ensure t
+  :after (org notmuch))
 
 (use-package denote
   :ensure t
