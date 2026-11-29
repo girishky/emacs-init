@@ -1289,19 +1289,24 @@ With a prefix argument (\\[universal-argument]), prompts for a word."
   ("s-d" . my-quick-sdcv-dwim)
   (:map quick-sdcv-mode-map
     	("q" . quit-window)
-    	("<tab>" . outline-toggle-children))
+    	("<tab>" . outline-toggle-children)
+        ("S-<tab>" . outline-hide-body)
+        ("n" . outline-next-visible-heading)
+        ("p" . outline-previous-visible-heading))
   :hook
   (quick-sdcv-mode . goto-address-mode)
   :config
   (add-to-list 'display-buffer-alist
-			   '("\\*sdcv"
-				 (display-buffer-reuse-window display-buffer-at-bottom)
-				 (window-height . 0.3)))
+               '("\\*sdcv"
+                 display-buffer-in-side-window
+		         (side . right)
+		         (window-width . 50)))
   :custom
   (quick-sdcv-dictionary-prefix-symbol "▶")
   (quick-sdcv-ellipsis " ▼")
   (quick-sdcv-unique-buffers t)
-  (quick-sdcv-fold-on-search t))
+  ;; (quick-sdcv-fold-on-search t)
+  )
 
 
 (use-package elfeed
