@@ -692,16 +692,7 @@
   :ensure t
   :bind ("C-s-S-f" . olivetti-mode)
   :custom
-  (olivetti-body-width 80)
-  ;; (olivetti-style 'fancy)
-  ;; (olivetti-minimum-body-width 66)
-  :hook
-  (olivetti-mode . (lambda ()
-                     (setopt mode-line-format
-                             (if olivetti-mode nil
-                               (default-value 'mode-line-format)))
-		             ;; (force-mode-line-update)
-                     )))
+  (olivetti-body-width 80))
 
 
 (use-package popper
