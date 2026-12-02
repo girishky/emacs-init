@@ -895,15 +895,15 @@
 ;; Pick the first installed font from this list
 (defvar my/reading-font
   (seq-find (lambda (f) (member f (font-family-list)))
-            '("SF Pro Text" "Helvetica Neue" ))
+            '("Helvetica Neue" "SF Pro" ))
   "Font used for reading articles in elfeed and eww.")
 
 (defun my/reading-mode ()
   "Make the current buffer comfortable for long-form reading."
   (when my/reading-font
     ;; Only this buffer gets the reading font; the rest of Emacs is unaffected
-    (face-remap-add-relative 'variable-pitch :family my/reading-font :height 1.0))
-  (setq-local line-spacing 0.15)                ; more space between lines
+    (face-remap-add-relative 'variable-pitch :family my/reading-font :height 1.1))
+  (setq-local line-spacing 0.25)                ; more space between lines
   ;; (when (fboundp 'olivetti-mode)                ; center the text column
   ;;   (olivetti-mode 1))
   )
