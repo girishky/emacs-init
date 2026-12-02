@@ -1329,7 +1329,7 @@ With a prefix argument (\\[universal-argument]), prompts for a word."
   (elfeed-show-entry-switch #'pop-to-buffer-same-window)
   (browse-url-browser-function #'eww-browse-url)
   (elfeed-search-filter "@4-month-ago +unread")
-  (elfeed-use-curl nil)
+  ;; (elfeed-use-curl nil)
   :bind
   ("C-x w" . elfeed)
   :hook
