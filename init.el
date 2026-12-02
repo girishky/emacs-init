@@ -206,6 +206,8 @@
   ;; show the popup faster (the default is a full second)
   (setopt which-key-idle-delay 0.3)
   (which-key-mode 1)
+  :custom
+  (which-key-lighter nil)
   )
 
 (use-package vertico
@@ -490,6 +492,7 @@
   ;; the connection to continue in the background
   (eglot-sync-connect nil)
   (eglot-events-buffer-config '(:size 0))
+  (eglot-menu-string "E")
   :hook ((python-ts-mode . my/python-setup)
          (LaTeX-mode . eglot-ensure)
          (bibtex-mode . eglot-ensure))
@@ -534,7 +537,10 @@
   :hook prog-mode
   :config
   (setf (alist-get 'python-ts-mode apheleia-mode-alist)
-        '(ruff-isort ruff)))
+        '(ruff-isort ruff))
+  :custom
+  (apheleia-mode-lighter " AP") ;; AP in the mode-line
+  )
 
 
 (use-package flymake
@@ -543,6 +549,8 @@
   ;; (text-mode . flymake-mode)
   :config
   (setopt flymake-show-diagnostics-at-end-of-line nil) ;; other option: 'short, 'fancy
+  :custom
+  (flymake-mode-line-lighter "F")
   :bind (:map flymake-mode-map
               ("M-N" . flymake-goto-next-error)
 	          ("M-P" . flymake-goto-prev-error)))
@@ -559,7 +567,8 @@
   ;; including Org, programming modes, and TeX.
   (dolist (face '(font-lock-comment-face
                   font-lock-comment-delimiter-face))
-    (cl-pushnew face (alist-get t jinx-exclude-faces)))
+    (cl-pushnew face (alist-get t jinx-exclude-faces))
+    (setf (cadr (assq 'jinx-mode minor-mode-alist)) " JX"))
 
   ;; Jinx checks these faces by default in programming modes.
   ;; Exclude them too if strings and doc comments should not be checked.
