@@ -1028,9 +1028,6 @@
            "* TODO %a\n  %u" :immediate-finish t)))
   )
 
-(use-package ol-notmuch
-  :ensure t
-  :after (org notmuch))
 
 (use-package denote
   :ensure t
@@ -1261,6 +1258,10 @@
     (define-key notmuch-tree-mode-map
                 (kbd "G") #'my/notmuch-poll-async))
   )
+
+(use-package ol-notmuch
+  :ensure t
+  :after (org notmuch))
 
 (use-package smtpmail
   :ensure nil
