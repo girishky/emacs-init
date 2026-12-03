@@ -906,10 +906,11 @@
 
 (use-package gptel
   :ensure t
-  ;; :bind (
-  ;;        :map gptel-mode-map
-  ;;        ("S-<return>" . gptel-send)
-  ;;        )
+  :bind (
+         :map gptel-mode-map
+         ;; ("S-<return>" . gptel-send)
+         ("C-c C-g" . gptel-abort)
+         )
   :config  
   (setopt
    gptel-model 'qwen3.8:27b-mxfp8
@@ -920,7 +921,7 @@
                              ;; "gemma4:31b-mxfp8"
                              ;; "gemma4:26b-mxfp8"
                              "qwen3.8:27b-mxfp8"
-                             "gemma4:31b-mxfp8"
+                             ;; "gemma4:31b-mxfp8"
                              "inkling-2-mini:26b-a5b-nvfp4"
                              ;; "qwen3.8:27b-mlx"
                              ;; "qwen3.6:35b-a3b-mxfp8"
@@ -933,9 +934,9 @@
   (add-hook 'gptel-post-stream-hook 'gptel-auto-scroll)
 
   (gptel-make-preset 'proofreader
-    :description "Preset for proofreading tasks"
-    :system "Fix spelling mistakes in the selected text"
-    )
+                     :description "Preset for proofreading tasks"
+                     :system "Fix spelling mistakes in the selected text"
+                     )
   )
 
 (use-package gptel-agent
