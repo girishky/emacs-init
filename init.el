@@ -48,7 +48,7 @@
   (set-language-environment "UTF-8")
   (setopt font-use-system-font t)
   ;;(set-frame-font "Cascadia Mono-14:weight=semilight" nil t)
-  (set-frame-font "IBM Plex Mono Text-15" nil t)
+  (set-frame-font "SF Mono-13" nil t)
   ;; (setopt default-frame-alist '((font . "Cascadia Mono-14")))
   (setopt delete-selection-mode t) ;; enable delete-selection-mode
   (winner-mode 1)
@@ -154,7 +154,6 @@
   ("C-s-f" . toggle-frame-fullscreen))
 
 
-
 (use-package ef-themes
   :ensure t
   :init
@@ -176,21 +175,21 @@
 
   )
 
-(use-package doric-themes
-  :ensure t
-  )
+;; (use-package doric-themes
+;;   :ensure t
+;;   )
 
-(use-package batppuccin
-  :ensure t
-  ;; :config
-  ;; (load-theme 'batppuccin-mocha t)
-  ) ;; mocha, macchiato, frappe, latte
+;; (use-package batppuccin
+;;   :ensure t
+;;   ;; :config
+;;   ;; (load-theme 'batppuccin-mocha t)
+;;   ) ;; mocha, macchiato, frappe, latte
 
-(use-package tokyo-night
-  :ensure t
-  ;; :config
-  ;; (load-theme 'tokyo-night t)
-  ) ;; night, storm, moon, day
+;; (use-package tokyo-night
+;;   :ensure t
+;;   ;; :config
+;;   ;; (load-theme 'tokyo-night t)
+;;   ) ;; night, storm, moon, day
 
 (defun my/apply-theme (appearance)
   "Load theme, taking current system APPEARANCE into consideration."
@@ -239,13 +238,10 @@
   (completion-category-overrides '((file (styles partial-completion))))
   (completion-pcm-leading-wildcard t)) ;; Emacs 31: partial-completion behaves like substring
 
-
-
 (use-package marginalia
   :ensure t
   :init
   (marginalia-mode))
-
 
 (use-package pulsar
   :ensure t
@@ -348,33 +344,32 @@
   (add-hook 'completion-at-point-functions #'cape-history)
   )
 
+;; (use-package prescient
+;;   :ensure t
+;;   :config
+;;   (prescient-persist-mode 1))
 
-(use-package prescient
-  :ensure t
-  :config
-  (prescient-persist-mode 1))
+;; (use-package corfu-prescient
+;;   :ensure t
+;;   :after corfu prescient
+;;   :custom
+;;   (corfu-prescient-enable-sorting t)
+;;   (corfu-prescient-override-sorting nil) ; Don't override `display-sort-function'
+;;   ;; Filtering
+;;   (corfu-prescient-enable-filtering nil) ; We want orderless to do the filtering
+;;   :config
+;;   (corfu-prescient-mode 1))
 
-(use-package corfu-prescient
-  :ensure t
-  :after corfu prescient
-  :custom
-  (corfu-prescient-enable-sorting t)
-  (corfu-prescient-override-sorting nil) ; Don't override `display-sort-function'
-  ;; Filtering
-  (corfu-prescient-enable-filtering nil) ; We want orderless to do the filtering
-  :config
-  (corfu-prescient-mode 1))
-
-(use-package vertico-prescient
-  :ensure t
-  :after vertico prescient
-  :custom
-  (vertico-prescient-enable-sorting t)
-  (vertico-prescient-override-sorting nil) ; Don't override `display-sort-function'
-  ;; Filtering
-  (vertico-prescient-enable-filtering nil) ; We want orderless to do the filtering
-  :config
-  (vertico-prescient-mode 1))
+;; (use-package vertico-prescient
+;;   :ensure t
+;;   :after vertico prescient
+;;   :custom
+;;   (vertico-prescient-enable-sorting t)
+;;   (vertico-prescient-override-sorting nil) ; Don't override `display-sort-function'
+;;   ;; Filtering
+;;   (vertico-prescient-enable-filtering nil) ; We want orderless to do the filtering
+;;   :config
+;;   (vertico-prescient-mode 1))
 
 
 (use-package multiple-cursors
@@ -544,7 +539,6 @@
   :custom
   (apheleia-mode-lighter " AP") ;; AP in the mode-line
   )
-
 
 (use-package flymake
   :ensure nil
@@ -912,25 +906,6 @@
          ("C-c C-g" . gptel-abort)
          )
   :config  
-  (setopt
-   gptel-model 'qwen3.8:27b-mxfp8
-   gptel-backend (gptel-make-ollama "Ollama"   ;Any name of your choosing
-                   :host "localhost:11434"     ;Where it's running
-                   :stream t                   ;Stream responses
-                   :models '(
-                             ;; "gemma4:31b-mxfp8"
-                             ;; "gemma4:26b-mxfp8"
-                             "qwen3.8:27b-mxfp8"
-                             ;; "gemma4:31b-mxfp8"
-                             "inkling-2-mini:26b-a5b-nvfp4"
-                             ;; "qwen3.8:27b-mlx"
-                             ;; "qwen3.6:35b-a3b-mxfp8"
-                             ) ;List of models
-                   ) 
-   gptel-default-mode 'org-mode
-   ;; gptel-include-reasoning nil
-   ;; gptel-stream nil
-   )
   (add-hook 'gptel-post-stream-hook 'gptel-auto-scroll)
 
   (gptel-make-preset 'proofreader
@@ -1147,137 +1122,137 @@
 ;;   :bind-keymap ("M-'" . surround-keymap))
 
 
-;; -------------------------------------------------------------------
-;; Asynchronous mail polling
-;; -------------------------------------------------------------------
+;; ;; -------------------------------------------------------------------
+;; ;; Asynchronous mail polling
+;; ;; -------------------------------------------------------------------
 
-(defun my/notmuch-refresh-buffers ()
-  "Refresh all open Notmuch buffers."
-  (dolist (buffer (buffer-list))
-    (with-current-buffer buffer
-      (when (derived-mode-p
-             'notmuch-hello-mode
-             'notmuch-search-mode
-             'notmuch-show-mode
-             'notmuch-tree-mode)
-        (ignore-errors
-          (notmuch-refresh-this-buffer))))))
-
-
-(defun my/notmuch-poll-async ()
-  "Run `notmuch new' asynchronously.
-
-  The Notmuch pre-new hook is expected to run mbsync.
-  Refresh open Notmuch buffers when synchronization finishes."
-  (interactive)
-
-  ;; Avoid launching multiple simultaneous mail syncs.
-  (if (get-process "notmuch-new")
-
-      (message "Mail sync already in progress.")
-
-    (message "Syncing mail...")
-
-    (notmuch-start-notmuch
-     "notmuch-new"
-     nil
-
-     (lambda (process _event)
-       (when (memq (process-status process) '(exit signal))
-
-         (if (zerop (process-exit-status process))
-
-             (progn
-               (my/notmuch-refresh-buffers)
-               (message "Mail sync complete."))
-
-           (message
-            "Mail sync failed; see buffer *notmuch-new*."))))
-
-     "new")))
-
-(use-package notmuch
-  :ensure nil
-  :load-path "/opt/homebrew/opt/notmuch/share/emacs/site-lisp/notmuch"
-  :commands (notmuch notmuch-search)
-  :bind
-  ("C-c m" . notmuch)
-
-  :custom
-  (notmuch-command "/opt/homebrew/bin/notmuch")
-  (notmuch-search-oldest-first nil)
-  ;; Cleaner hello screen.
-  (notmuch-show-logo nil)
-  ;; Opening a message marks it read.
-  (notmuch-show-mark-read-tags '("-unread"))
-  ;; Archive = remove inbox tag.
-  (notmuch-archive-tags '("-inbox"))
-  ;; Do not create another Sent copy locally.
-  ;; Gmail SMTP will keep one for us.
-  (notmuch-fcc-dirs nil)
-
-  ;; Prefer text/plain, then rendered HTML.
-  (notmuch-multipart/alternative-discouraged
-   '("text/plain" "text/html"))
+;; (defun my/notmuch-refresh-buffers ()
+;;   "Refresh all open Notmuch buffers."
+;;   (dolist (buffer (buffer-list))
+;;     (with-current-buffer buffer
+;;       (when (derived-mode-p
+;;              'notmuch-hello-mode
+;;              'notmuch-search-mode
+;;              'notmuch-show-mode
+;;              'notmuch-tree-mode)
+;;         (ignore-errors
+;;           (notmuch-refresh-this-buffer))))))
 
 
-  ;; ;; dashboard
-  ;; (notmuch-saved-searches
-  ;;  '((:name "inbox"
-  ;;           :query "tag:inbox"
-  ;;           :key "i")
-  ;;    (:name "unread"
-  ;;           :query "tag:inbox and tag:unread"
-  ;;           :key "u")
-  ;;    (:name "today"
-  ;;           :query "date:today"
-  ;;           :key "t")
-  ;;    (:name "week"
-  ;;           :query "date:1week.."
-  ;;           :key "w")
-  ;;    (:name "attachments"
-  ;;           :query "attachment:*"
-  ;;           :key "a")
-  ;;    ))
-  :config
-  ;; Use Notmuch as Emacs' mail user agent.
-  (setopt mail-user-agent 'notmuch-user-agent)
-  ;; Kill composition buffer after successful sending.
-  (setopt message-kill-buffer-on-exit t)
-  ;; Make G perform asynchronous synchronization.
-  (define-key notmuch-hello-mode-map
-              (kbd "G") #'my/notmuch-poll-async)
+;; (defun my/notmuch-poll-async ()
+;;   "Run `notmuch new' asynchronously.
 
-  (define-key notmuch-search-mode-map
-              (kbd "G") #'my/notmuch-poll-async)
+;;   The Notmuch pre-new hook is expected to run mbsync.
+;;   Refresh open Notmuch buffers when synchronization finishes."
+;;   (interactive)
 
-  (define-key notmuch-show-mode-map
-              (kbd "G") #'my/notmuch-poll-async)
+;;   ;; Avoid launching multiple simultaneous mail syncs.
+;;   (if (get-process "notmuch-new")
 
-  (when (boundp 'notmuch-tree-mode-map)
-    (define-key notmuch-tree-mode-map
-                (kbd "G") #'my/notmuch-poll-async))
-  )
+;;       (message "Mail sync already in progress.")
 
-(use-package ol-notmuch
-  :ensure t
-  :after (org notmuch))
+;;     (message "Syncing mail...")
 
-(use-package smtpmail
-  :ensure nil
-  :custom
-  (smtpmail-smtp-server "smtp.gmail.com")
-  (smtpmail-smtp-service 587)
-  (smtpmail-stream-type 'starttls)
-  (message-send-mail-function #'smtpmail-send-it)
-  (send-mail-function #'smtpmail-send-it)
-  )
+;;     (notmuch-start-notmuch
+;;      "notmuch-new"
+;;      nil
 
-(use-package auth-source
-  :ensure nil
-  :config
-  (add-to-list 'auth-sources 'macos-keychain-internet)
-  (add-to-list 'auth-sources 'macos-keychain-generic))
+;;      (lambda (process _event)
+;;        (when (memq (process-status process) '(exit signal))
+
+;;          (if (zerop (process-exit-status process))
+
+;;              (progn
+;;                (my/notmuch-refresh-buffers)
+;;                (message "Mail sync complete."))
+
+;;            (message
+;;             "Mail sync failed; see buffer *notmuch-new*."))))
+
+;;      "new")))
+
+;; (use-package notmuch
+;;   :ensure nil
+;;   :load-path "/opt/homebrew/opt/notmuch/share/emacs/site-lisp/notmuch"
+;;   :commands (notmuch notmuch-search)
+;;   :bind
+;;   ("C-c m" . notmuch)
+
+;;   :custom
+;;   (notmuch-command "/opt/homebrew/bin/notmuch")
+;;   (notmuch-search-oldest-first nil)
+;;   ;; Cleaner hello screen.
+;;   (notmuch-show-logo nil)
+;;   ;; Opening a message marks it read.
+;;   (notmuch-show-mark-read-tags '("-unread"))
+;;   ;; Archive = remove inbox tag.
+;;   (notmuch-archive-tags '("-inbox"))
+;;   ;; Do not create another Sent copy locally.
+;;   ;; Gmail SMTP will keep one for us.
+;;   (notmuch-fcc-dirs nil)
+
+;;   ;; Prefer text/plain, then rendered HTML.
+;;   (notmuch-multipart/alternative-discouraged
+;;    '("text/plain" "text/html"))
+
+
+;;   ;; ;; dashboard
+;;   ;; (notmuch-saved-searches
+;;   ;;  '((:name "inbox"
+;;   ;;           :query "tag:inbox"
+;;   ;;           :key "i")
+;;   ;;    (:name "unread"
+;;   ;;           :query "tag:inbox and tag:unread"
+;;   ;;           :key "u")
+;;   ;;    (:name "today"
+;;   ;;           :query "date:today"
+;;   ;;           :key "t")
+;;   ;;    (:name "week"
+;;   ;;           :query "date:1week.."
+;;   ;;           :key "w")
+;;   ;;    (:name "attachments"
+;;   ;;           :query "attachment:*"
+;;   ;;           :key "a")
+;;   ;;    ))
+;;   :config
+;;   ;; Use Notmuch as Emacs' mail user agent.
+;;   (setopt mail-user-agent 'notmuch-user-agent)
+;;   ;; Kill composition buffer after successful sending.
+;;   (setopt message-kill-buffer-on-exit t)
+;;   ;; Make G perform asynchronous synchronization.
+;;   (define-key notmuch-hello-mode-map
+;;               (kbd "G") #'my/notmuch-poll-async)
+
+;;   (define-key notmuch-search-mode-map
+;;               (kbd "G") #'my/notmuch-poll-async)
+
+;;   (define-key notmuch-show-mode-map
+;;               (kbd "G") #'my/notmuch-poll-async)
+
+;;   (when (boundp 'notmuch-tree-mode-map)
+;;     (define-key notmuch-tree-mode-map
+;;                 (kbd "G") #'my/notmuch-poll-async))
+;;   )
+
+;; (use-package ol-notmuch
+;;   :ensure t
+;;   :after (org notmuch))
+
+;; (use-package smtpmail
+;;   :ensure nil
+;;   :custom
+;;   (smtpmail-smtp-server "smtp.gmail.com")
+;;   (smtpmail-smtp-service 587)
+;;   (smtpmail-stream-type 'starttls)
+;;   (message-send-mail-function #'smtpmail-send-it)
+;;   (send-mail-function #'smtpmail-send-it)
+;;   )
+
+;; (use-package auth-source
+;;   :ensure nil
+;;   :config
+;;   (add-to-list 'auth-sources 'macos-keychain-internet)
+;;   (add-to-list 'auth-sources 'macos-keychain-generic))
 
 (defun my-quick-sdcv-dwim (&optional arg)
   "Look up a word using quick-sdcv.
@@ -1312,7 +1287,6 @@ With a prefix argument (\\[universal-argument]), prompts for a word."
   (quick-sdcv-unique-buffers t)
   ;; (quick-sdcv-fold-on-search t)
   )
-
 
 (use-package elfeed
   :ensure t
