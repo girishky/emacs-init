@@ -156,24 +156,26 @@
 
 (use-package ef-themes
   :ensure t
-  :init
-  (ef-themes-take-over-modus-themes-mode 1)
-  :config
-  (setopt modus-themes-mixed-fonts t)
-  (setopt modus-themes-italic-constructs t)
-  )
-
-(use-package standard-themes
-  :ensure t
-  :init
-  (standard-themes-take-over-modus-themes-mode 1)
+  ;; :init
+  ;; (ef-themes-take-over-modus-themes-mode 1)
   :config
   (setopt modus-themes-mixed-fonts t)
   (setopt modus-themes-italic-constructs t)
   (setopt modus-themes-common-palette-overrides
           '((fringe bg-main)))
-
   )
+
+;; (use-package standard-themes
+;;   :ensure t
+;;   :init
+;;   (standard-themes-take-over-modus-themes-mode 1)
+;;   :config
+;;   (setopt modus-themes-mixed-fonts t)
+;;   (setopt modus-themes-italic-constructs t)
+;;   (setopt modus-themes-common-palette-overrides
+;;           '((fringe bg-main)))
+
+;;   )
 
 ;; (use-package doric-themes
 ;;   :ensure t
@@ -195,8 +197,8 @@
   "Load theme, taking current system APPEARANCE into consideration."
   (mapc #'disable-theme custom-enabled-themes)
   (pcase appearance
-    ('light (load-theme 'standard-light t))
-    ('dark (load-theme 'ef-bio t))))
+    ('light (load-theme 'modus-operandi t))
+    ('dark (load-theme 'ef-dark t))))
 
 (add-hook 'ns-system-appearance-change-functions #'my/apply-theme)
 
