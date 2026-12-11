@@ -7,6 +7,11 @@
 ;; - aspell, enchant (for spell-checking using jinx; for flyspell only aspell is enough)
 ;; - notmuch, isync (for notmuch email) if using mu4e, then install mu
 
+
+;; ;; To check load time of packages,
+;; (setopt use-package-compute-statistics t)
+;; ;; and run "M-x use-package-report"
+
 (defun my-full-name () "Girish Kumar")
 
 ;; Store automatic customization options elsewhere
