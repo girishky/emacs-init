@@ -892,11 +892,11 @@
     ;; Only this buffer gets the reading font; the rest of Emacs is unaffected
     (face-remap-add-relative 'variable-pitch :family my/reading-font :height 1.1))
   (setq-local line-spacing 0.25)                ; more space between lines
-  ;; (when (fboundp 'olivetti-mode)                ; center the text column
-  ;;   (olivetti-mode 1))
+  (when (fboundp 'olivetti-mode)                ; center the text column
+    (olivetti-mode 1))
   )
 
-(add-hook 'eww-mode-hook  #'my/reading-mode)
+;; (add-hook 'eww-mode-hook  #'my/reading-mode)
 
 (use-package gptel
   :ensure t
