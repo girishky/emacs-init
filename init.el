@@ -1266,7 +1266,7 @@ With a prefix argument (\\[universal-argument]), prompts for a word."
 (use-package quick-sdcv
   :ensure t
   :bind
-  ("s-d" . my-quick-sdcv-dwim)
+  ("C-c L" . my-quick-sdcv-dwim)
   (:map quick-sdcv-mode-map
     	("q" . quit-window)
     	("<tab>" . outline-toggle-children)
