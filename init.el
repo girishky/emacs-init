@@ -420,49 +420,6 @@
   )
 
 
-;; (use-package eglot
-;;   :ensure nil
-;;   :config
-;;   (add-to-list 'eglot-server-programs
-;;                '(python-ts-mode . ("pyright-langserver" "--stdio")))
-;;   ;; (add-to-list 'eglot-server-programs
-;;   ;;              '(python-ts-mode . ("ty" "server")))
-;;   (add-to-list 'eglot-server-programs
-;;                '((LaTeX-mode bibtex-mode) . ("texlab")))
-;;   ;; (add-to-list 'eglot-server-programs
-;;   ;;              '(text-mode . ("harper-ls" "--stdio")))
-;;   ;; (setq-default eglot-workspace-configuration
-;;   ;;               '(:ty
-;;   ;;                 (:inlayHints
-;;   ;;                  (
-;;   ;;                   :variableTypes :json-false
-;;   ;;                   :callArgumentNames :json-false
-;;   ;;                   )
-;;   ;;                  )))
-;;   :custom
-;;   ;; (eglot-send-changes-idle-time 0.2)
-;;   (eglot-extend-to-xref t)
-
-;;   :hook (((python-ts-mode). eglot-ensure)
-;; 	 ;; python-specific settings
-;;          (python-ts-mode . (lambda ()
-;;                              (setq-local indent-tabs-mode nil
-;;                                          tab-width 4
-;;                                          python-indent-offset 4
-;; 					 python-shell-interpreter ".venv/bin/python3"
-;; 					 python-shell-prompt-detect-failure-warning nil)
-;;                              (superword-mode 1))))
-
-;;   :bind (:map eglot-mode-map
-;;               ("C-c l a" . eglot-code-actions)
-;;               ("C-c l r" . eglot-rename)
-;;               ("C-c l f" . eglot-format)
-;;               ("C-c l d" . eldoc)
-;;               ("C-c l o" . eglot-code-action-organize-imports)
-;;               ("C-c l h" . eglot-inlay-hints-mode)
-;;               ("C-c l q" . eglot-shutdown-all)
-;; 	      ("C-c l e" . flymake-show-buffer-diagnostics)))
-
 (defun my/python-venv-root ()
   "Return the project's .venv directory, or nil."
   (when-let* ((proj (project-current))
