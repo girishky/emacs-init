@@ -408,9 +408,8 @@
   :init
   (global-diff-hl-mode 1)
   (diff-hl-flydiff-mode 1)
-  :hook (dired-mode . diff-hl-dired-mode)
-  :config
-  (add-hook 'magit-post-refresh-hook 'diff-hl-magit-post-refresh)
+  :hook ((dired-mode . diff-hl-dired-mode)
+         (magit-post-refresh . diff-hl-magit-post-refresh))
   )
 
 
