@@ -905,14 +905,26 @@
          ;; ("S-<return>" . gptel-send)
          ("C-c C-g" . gptel-abort)
          )
+  :hook (gptel-post-stream . gptel-auto-scroll)
   :config  
-  (add-hook 'gptel-post-stream-hook 'gptel-auto-scroll)
+  (setopt gptel-backend
+          (gptel-make-openai "omlx"
+            :host "localhost:8000"
+            :protocol "http"
+            :endpoint "/v1/chat/completions"
+            :stream t
+            :key (lambda ()
+                   (with-temp-buffer
+                     (insert-file-contents "~/.omlx/settings.json")
+                     (gethash "api_key" (gethash "auth" (json-parse-buffer)))))
+            :models '(Qwen4-35B-A3B-4bit
+                      )))
+  (setopt gptel-model 'Qwen4-35B-A3B-4bit)
+  (setopt gptel-default-mode 'org-mode)
+  ;; (add-hook 'gptel-post-stream-hook 'gptel-auto-scroll)
 
-  (gptel-make-preset 'proofreader
-                     :description "Preset for proofreading tasks"
-                     :system "Fix spelling mistakes in the selected text"
-                     )
-  )
+  (load (expand-file-name "my-gptel-config.el" user-emacs-directory)))
+
 
 (use-package gptel-agent
   :ensure t
