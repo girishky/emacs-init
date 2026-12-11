@@ -1310,8 +1310,10 @@ With a prefix argument (\\[universal-argument]), prompts for a word."
   :ensure t
   :after elfeed
   :config
+  ;; (setq rmh-elfeed-org-files
+  ;;       (list (expand-file-name "~/Library/Mobile Documents/iCloud~com~appsonthemove~beorg/Documents/org/elfeed.org")))
   (setq rmh-elfeed-org-files
-        (list (expand-file-name "~/Library/Mobile Documents/iCloud~com~appsonthemove~beorg/Documents/org/elfeed.org")))
+        (list  (expand-file-name "elfeed.org" "~/Dropbox/Emacs")))
   (elfeed-org))
 
 
