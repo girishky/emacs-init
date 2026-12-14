@@ -53,7 +53,7 @@
   (set-language-environment "UTF-8")
   (setopt font-use-system-font t)
   ;;(set-frame-font "Cascadia Mono-14:weight=semilight" nil t)
-  (set-frame-font "SF Mono-14" nil t)
+  (set-frame-font "SF Mono-13:weight=medium" nil t)
   ;; (setopt default-frame-alist '((font . "Cascadia Mono-14")))
   (setopt delete-selection-mode t) ;; enable delete-selection-mode
   (winner-mode 1)
@@ -840,7 +840,7 @@
 ;; (defun my-buffer-face-mode-variable ()
 ;;   "Set font to a variable width (proportional) fonts in current buffer"
 ;;   (interactive)
-;;   (setq-local buffer-face-mode-face '(:family "Cascadia Code" :height 160))
+;;   (setq-local buffer-face-mode-face '(:family "SF Pro"))
 ;;   (buffer-face-mode 1))
 
 ;; Pick the first installed font from this list
@@ -880,13 +880,20 @@
                    (with-temp-buffer
                      (insert-file-contents "~/.omlx/settings.json")
                      (gethash "api_key" (gethash "auth" (json-parse-buffer)))))
-            :models '(Qwen4-35B-A3B-4bit
+            :models '((Qwen4-35B-A3B-6bit
+                       :capabilities (media)
+                       :mime-types ("image/jpeg" "image/png" "image/webp" "image/gif"))
+                      (Qwen3.8-27B-oQ8e-mtp
+                       :capabilities (media)
+                       :mime-types ("image/jpeg" "image/png" "image/webp" "image/gif"))
                       )))
-  (setopt gptel-model 'Qwen4-35B-A3B-4bit)
-  (setopt gptel-default-mode 'org-mode)
-  ;; (add-hook 'gptel-post-stream-hook 'gptel-auto-scroll)
+  (setopt gptel-model 'Qwen4-35B-A3B-6bit
+          gptel-track-media t
+          gptel-use-tools nil
+          gptel-default-mode 'org-mode)
 
-  (load (expand-file-name "my-gptel-config.el" user-emacs-directory)))
+  (load (expand-file-name "my-gptel-presets.el" "~/Dropbox/Emacs"))
+  )
 
 
 (use-package gptel-agent
