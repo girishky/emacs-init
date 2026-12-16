@@ -846,14 +846,14 @@
 ;; Pick the first installed font from this list
 (defvar my/reading-font
   (seq-find (lambda (f) (member f (font-family-list)))
-            '("Helvetica Neue" "SF Pro" ))
+            '("SF Pro Text" "Helvetica Neue"))
   "Font used for reading articles in elfeed and eww.")
 
 (defun my/reading-mode ()
   "Make the current buffer comfortable for long-form reading."
   (when my/reading-font
     ;; Only this buffer gets the reading font; the rest of Emacs is unaffected
-    (face-remap-add-relative 'variable-pitch :family my/reading-font :height 1.1))
+    (face-remap-add-relative 'variable-pitch :family my/reading-font :weight 'regular :height 1.1))
   (setq-local line-spacing 0.25)                ; more space between lines
   (when (fboundp 'olivetti-mode)                ; center the text column
     (olivetti-mode 1))
@@ -1284,8 +1284,15 @@ With a prefix argument (\\[universal-argument]), prompts for a word."
   ;; (elfeed-use-curl nil)
   :bind
   ("C-x w" . elfeed)
+  :config
+  (defun my/elfeed-show-setup ()
+    (face-remap-add-relative 'elfeed-show-title-face
+                             :family "SF Pro Text"
+                             :weight 'bold
+                             :height 1.4))
   :hook
   (elfeed-show-mode . my/reading-mode)
+  (elfeed-show-mode . my/elfeed-show-setup)
   )
 
 (use-package elfeed-org
