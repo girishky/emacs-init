@@ -381,11 +381,11 @@
 
 (use-package multiple-cursors
   :ensure t
-  :bind (("C-S-m"       . mc/edit-lines)
-         ("C->"         . mc/mark-next-like-this)
-         ("C-<"         . mc/mark-previous-like-this)
-         ("C-c C-<"         . mc/mark-all-like-this)
-         ("C-c C->"       . mc/mark-more-like-this-extended)
+  :bind (("C-S-m"    . mc/edit-lines)
+         ("C->"      . mc/mark-next-like-this)
+         ("C-<"      . mc/mark-previous-like-this)
+         ("C-c C-<"  . mc/mark-all-like-this)
+         ("C-c C->"  . mc/mark-more-like-this-extended)
          ))
 
 
