@@ -870,25 +870,7 @@
          )
   :hook (gptel-post-stream . gptel-auto-scroll)
   :config  
-  (setopt gptel-backend
-          (gptel-make-openai "omlx"
-            :host "localhost:8000"
-            :protocol "http"
-            :endpoint "/v1/chat/completions"
-            :stream t
-            :key (lambda ()
-                   (with-temp-buffer
-                     (insert-file-contents "~/.omlx/settings.json")
-                     (gethash "api_key" (gethash "auth" (json-parse-buffer)))))
-            :models '((Qwen4-35B-A3B-6bit
-                       :capabilities (media)
-                       :mime-types ("image/jpeg" "image/png" "image/webp" "image/gif"))
-                      (Qwen3.8-27B-oQ8e-mtp
-                       :capabilities (media)
-                       :mime-types ("image/jpeg" "image/png" "image/webp" "image/gif"))
-                      )))
-  (setopt gptel-model 'Qwen4-35B-A3B-6bit
-          gptel-track-media t
+  (setopt gptel-track-media t
           gptel-use-tools nil
           gptel-default-mode 'org-mode)
 
