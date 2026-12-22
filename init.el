@@ -202,8 +202,8 @@
   "Load theme, taking current system APPEARANCE into consideration."
   (mapc #'disable-theme custom-enabled-themes)
   (pcase appearance
-    ('light (load-theme 'modus-operandi t))
-    ('dark (load-theme 'ef-dark t))))
+    ('light (load-theme 'ef-deuteranopia-light t))
+    ('dark (load-theme 'ef-bio t))))
 
 (add-hook 'ns-system-appearance-change-functions #'my/apply-theme)
 
@@ -843,23 +843,40 @@
 ;;   (setq-local buffer-face-mode-face '(:family "SF Pro"))
 ;;   (buffer-face-mode 1))
 
-;; Pick the first installed font from this list
-(defvar my/reading-font
+;; ;; Pick the first installed font from this list
+;; (defvar my/reading-font-candidates
+;;   (seq-find (lambda (f) (member f (font-family-list)))
+;;             '("SF Pro Text" "Helvetica Neue")))
+
+;; (defun my/reading-mode ()
+;;   "Make the current buffer comfortable for long-form reading."
+;;   (when my/reading-font
+;;     ;; Only this buffer gets the reading font; the rest of Emacs is unaffected
+;;     (face-remap-add-relative 'variable-pitch :family my/reading-font-candidates :weight 'regular :height 1.1))
+;;   (setq-local line-spacing 0.25)                ; more space between lines
+;;   (when (fboundp 'olivetti-mode)                ; center the text column
+;;     (olivetti-mode 1))
+;;   )
+
+(defvar my/reading-font-candidates '("SF Pro Text" "Helvetica Neue")
+  "Preferred reading fonts, in order.")
+
+(defun my/reading-font ()
+  "Return the first installed font from `my/reading-font-candidates'."
   (seq-find (lambda (f) (member f (font-family-list)))
-            '("SF Pro Text" "Helvetica Neue"))
-  "Font used for reading articles in elfeed and eww.")
+            my/reading-font-candidates))
 
 (defun my/reading-mode ()
   "Make the current buffer comfortable for long-form reading."
-  (when my/reading-font
-    ;; Only this buffer gets the reading font; the rest of Emacs is unaffected
-    (face-remap-add-relative 'variable-pitch :family my/reading-font :weight 'regular :height 1.1))
-  (setq-local line-spacing 0.25)                ; more space between lines
-  (when (fboundp 'olivetti-mode)                ; center the text column
-    (olivetti-mode 1))
-  )
+  (when-let* ((font (my/reading-font)))
+    (face-remap-add-relative 'variable-pitch
+                             :family font :weight 'regular :height 1.15))
+  (setq-local line-spacing 0.25)  ; more space between lines
+  (when (fboundp 'olivetti-mode)  ; center the text column
+    (setq-local olivetti-body-width 72)
+    (olivetti-mode 1)))
 
-;; (add-hook 'eww-mode-hook  #'my/reading-mode)
+(add-hook 'eww-mode-hook  #'my/reading-mode)
 
 (use-package gptel
   :ensure t
@@ -884,11 +901,14 @@
   :config (gptel-agent-update))         ;Read files from agents directories
 
 
-;; (use-package agent-shell
-;;   :ensure t
-;;   :config
-;;   (setopt agent-shell-goose-authentication
-;;           (agent-shell-make-goose-authentication :none t)))
+(use-package agent-shell
+  :ensure t
+  :config
+  (setopt agent-shell-goose-authentication
+          (agent-shell-make-goose-authentication :none t))
+  (setopt agent-shell-thought-process-expand-by-default t
+          agent-shell-tool-use-expand-by-default t)
+  )
 
 
 ;; miscellaneous
@@ -1255,13 +1275,11 @@ With a prefix argument (\\[universal-argument]), prompts for a word."
 (use-package elfeed
   :ensure t
   :custom
-  ;; (elfeed-db-directory
-  ;;  (expand-file-name "elfeed" user-emacs-directory))
   (elfeed-db-directory
    (expand-file-name "elfeed" "~/Dropbox/Emacs"))
   ;; (elfeed-show-entry-switch 'display-buffer)
   (elfeed-show-entry-switch #'pop-to-buffer-same-window)
-  (browse-url-browser-function #'eww-browse-url)
+  ;; (browse-url-browser-function #'eww-browse-url)
   (elfeed-search-filter "@4-month-ago +unread")
   ;; (elfeed-use-curl nil)
   :bind
@@ -1272,6 +1290,8 @@ With a prefix argument (\\[universal-argument]), prompts for a word."
                              :family "SF Pro Text"
                              :weight 'bold
                              :height 1.4))
+  ;; Open links in eww only from Elfeed entries
+  (setq-local browse-url-browser-function #'eww-browse-url)
   :hook
   (elfeed-show-mode . my/reading-mode)
   (elfeed-show-mode . my/elfeed-show-setup)
