@@ -53,7 +53,7 @@
   (set-language-environment "UTF-8")
   (setopt font-use-system-font t)
   ;;(set-frame-font "Cascadia Mono-14:weight=semilight" nil t)
-  (set-frame-font "SF Mono-13:weight=medium" nil t)
+  (set-frame-font "SF Mono-15:weight=medium" nil t)
   ;; (setopt default-frame-alist '((font . "Cascadia Mono-14")))
   (setopt delete-selection-mode t) ;; enable delete-selection-mode
   (winner-mode 1)
@@ -872,9 +872,10 @@
     (face-remap-add-relative 'variable-pitch
                              :family font :weight 'regular :height 1.15))
   (setq-local line-spacing 0.25)  ; more space between lines
-  (when (fboundp 'olivetti-mode)  ; center the text column
-    (setq-local olivetti-body-width 72)
-    (olivetti-mode 1)))
+  ;; (when (fboundp 'olivetti-mode)  ; center the text column
+  ;;   (setq-local olivetti-body-width 72)
+  ;;   (olivetti-mode 1))
+  )
 
 (add-hook 'eww-mode-hook  #'my/reading-mode)
 
@@ -895,10 +896,10 @@
   )
 
 
-(use-package gptel-agent
-  :ensure t
-  :after gptel
-  :config (gptel-agent-update))         ;Read files from agents directories
+;; (use-package gptel-agent
+;;   :ensure t
+;;   :after gptel
+;;   :config (gptel-agent-update))         ;Read files from agents directories
 
 
 (use-package agent-shell
@@ -906,9 +907,13 @@
   :config
   (setopt agent-shell-goose-authentication
           (agent-shell-make-goose-authentication :none t))
-  (setopt agent-shell-thought-process-expand-by-default t
-          agent-shell-tool-use-expand-by-default t)
-  )
+  
+  (setopt agent-shell-preferred-agent-config 'goose
+          ;; agent-shell-thought-process-expand-by-default t
+          ;; agent-shell-tool-use-expand-by-default t)
+          agent-shell-activity-group-expand-by-default t
+          agent-shell-show-welcome-message nil
+          ))
 
 
 ;; miscellaneous
