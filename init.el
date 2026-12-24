@@ -1313,6 +1313,15 @@ With a prefix argument (\\[universal-argument]), prompts for a word."
   (elfeed-org))
 
 
-
-
-
+;; (use-package latex-to-svg-for-latex
+;;   :ensure t
+;;   :hook ((LaTeX-mode latex-mode) . latex-to-svg-for-latex-mode)
+;;   :init
+;;   (with-eval-after-load 'tex
+;;     (add-hook 'TeX-after-compilation-finished-functions
+;;               #'latex-to-svg-for-latex-update-references))
+;;   (with-eval-after-load 'latex-to-svg-frontend
+;;     (add-hook 'enable-theme-functions
+;;               #'latex-to-svg-frontend-on-appearance-change)
+;;     (add-hook 'after-setting-font-hook
+;;               #'latex-to-svg-frontend-on-appearance-change)))
